@@ -1,20 +1,30 @@
 # Nilan
 
-Ventilation et PAC Nilan
+Control your Nilan ventilation and heat pump from Gladys, locally over Modbus TCP.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Nilan** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store. Search for **Nilan**, click **Install** and wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
 
-## Usage
+- **IP address**: the address of the Nilan Modbus gateway (or of the controller's network port);
+- **Modbus port** (502) and **unit id** (1) unless your setup differs;
+- **Refresh interval**: how often the unit is read (60 s minimum).
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Use **Test the connection** to check the address. Access is local only: no cloud account is needed.
+
+## Devices
+
+Run a scan: the **Nilan** device offers on/off, ventilation speed (1 to 4), target temperature, and the outdoor, supply air, extract air and room temperatures. The register map follows the Nilan CTS602 controller; other generations may use other addresses.
+
+## Scenes and dashboards
+
+- **Triggers**: _Ventilation speed changed_ (with the new and previous speed) and _Unit unreachable_.
+- **Actions**: _Set the ventilation speed_ (1 to 4) and _Turn the unit on or off_.
+- **Widget** _Nilan status_: outdoor and supply temperatures, ventilation speed, connection state and four speed shortcuts.
 
 ## Help
 
