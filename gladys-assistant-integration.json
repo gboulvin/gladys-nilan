@@ -3,79 +3,99 @@
   "type": "device",
   "name": "Nilan",
   "description": {
-    "en": "Ventilation et PAC Nilan",
-    "fr": "Intégration Nilan pour Gladys Assistant.",
-    "de": "Nilan-Integration für Gladys Assistant.",
-    "es": "Integración de Nilan para Gladys Assistant."
+    "en": "Control your Nilan ventilation and heat pump locally over Modbus",
+    "fr": "Pilotez votre ventilation et PAC Nilan en local via Modbus",
+    "de": "Nilan-Lüftung und Wärmepumpe lokal über Modbus steuern",
+    "es": "Controle su ventilación y bomba de calor Nilan en local por Modbus"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-nilan:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-nilan/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "The unit is reached on your local network over Modbus TCP, through a Modbus gateway or the controller's network port. Enter its IP address.",
+        "fr": "L'unité est jointe sur votre réseau local en Modbus TCP, via une passerelle Modbus ou le port réseau du régulateur. Saisissez son adresse IP.",
+        "de": "Das Gerät wird im lokalen Netzwerk über Modbus TCP erreicht, per Modbus-Gateway oder Netzwerkanschluss des Reglers. Geben Sie die IP-Adresse ein.",
+        "es": "La unidad se alcanza en su red local por Modbus TCP, mediante una pasarela Modbus o el puerto de red del regulador. Introduzca su dirección IP."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "text",
+      "label": {
+        "en": "IP address",
+        "fr": "Adresse IP",
+        "de": "IP-Adresse",
+        "es": "Dirección IP"
+      },
+      "description": {
+        "en": "IP address or host name of the Nilan Modbus gateway.",
+        "fr": "Adresse IP ou nom d'hôte de la passerelle Modbus Nilan.",
+        "de": "IP-Adresse oder Hostname des Nilan-Modbus-Gateways.",
+        "es": "Dirección IP o nombre de host de la pasarela Modbus de Nilan."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Modbus port",
+        "fr": "Port Modbus",
+        "de": "Modbus-Port",
+        "es": "Puerto Modbus"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 502,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "unit_id",
+      "type": "number",
+      "label": {
+        "en": "Modbus unit id",
+        "fr": "Identifiant d'unité Modbus",
+        "de": "Modbus-Geräte-ID",
+        "es": "ID de unidad Modbus"
+      },
+      "required": false,
+      "default": 1,
+      "min": 0,
+      "max": 247
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the unit is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'unité, en secondes (une minute minimum).",
+        "de": "Wie oft das Gerät gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la unidad, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,94 +105,282 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "speed_changed",
+      "label": {
+        "en": "Ventilation speed changed",
+        "fr": "Vitesse de ventilation modifiée",
+        "de": "Lüftungsstufe geändert",
+        "es": "Velocidad de ventilación modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The ventilation speed of the unit changed (button, remote or schedule).",
+        "fr": "La vitesse de ventilation de l'unité a changé (bouton, télécommande ou programme).",
+        "de": "Die Lüftungsstufe des Geräts hat sich geändert (Taste, Fernbedienung oder Zeitplan).",
+        "es": "La velocidad de ventilación de la unidad cambió (botón, mando o programa)."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "speed",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New speed",
+            "fr": "Nouvelle vitesse",
+            "de": "Neue Stufe",
+            "es": "Nueva velocidad"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "1",
+              "label": {
+                "en": "Speed 1",
+                "fr": "Vitesse 1",
+                "de": "Stufe 1",
+                "es": "Velocidad 1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Speed 2",
+                "fr": "Vitesse 2",
+                "de": "Stufe 2",
+                "es": "Velocidad 2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "Speed 3",
+                "fr": "Vitesse 3",
+                "de": "Stufe 3",
+                "es": "Velocidad 3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Speed 4",
+                "fr": "Vitesse 4",
+                "de": "Stufe 4",
+                "es": "Velocidad 4"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "speed",
+          "type": "number",
+          "label": {
+            "en": "New speed",
+            "fr": "Nouvelle vitesse",
+            "de": "Neue Stufe",
+            "es": "Nueva velocidad"
+          }
+        },
+        {
+          "key": "previous_speed",
+          "type": "number",
+          "label": {
+            "en": "Previous speed",
+            "fr": "Vitesse précédente",
+            "de": "Vorherige Stufe",
+            "es": "Velocidad anterior"
+          }
         }
       ]
+    },
+    {
+      "key": "unit_unreachable",
+      "label": {
+        "en": "Unit unreachable",
+        "fr": "Unité injoignable",
+        "de": "Gerät nicht erreichbar",
+        "es": "Unidad inaccesible"
+      },
+      "description": {
+        "en": "The Nilan unit stopped answering on the network.",
+        "fr": "L'unité Nilan ne répond plus sur le réseau.",
+        "de": "Das Nilan-Gerät antwortet im Netzwerk nicht mehr.",
+        "es": "La unidad Nilan dejó de responder en la red."
+      },
+      "fields": [],
+      "variables": []
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_ventilation_speed",
+      "label": {
+        "en": "Set the ventilation speed",
+        "fr": "Régler la vitesse de ventilation",
+        "de": "Lüftungsstufe einstellen",
+        "es": "Ajustar la velocidad de ventilación"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Set the Nilan ventilation to speed 1 to 4.",
+        "fr": "Règle la ventilation Nilan sur la vitesse 1 à 4.",
+        "de": "Stellt die Nilan-Lüftung auf Stufe 1 bis 4.",
+        "es": "Ajusta la ventilación Nilan a la velocidad 1 a 4."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "speed",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Ventilation speed",
+            "fr": "Vitesse de ventilation",
+            "de": "Lüftungsstufe",
+            "es": "Velocidad de ventilación"
+          },
+          "required": true,
+          "default": "2",
+          "options": [
+            {
+              "value": "1",
+              "label": {
+                "en": "Speed 1",
+                "fr": "Vitesse 1",
+                "de": "Stufe 1",
+                "es": "Velocidad 1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "Speed 2",
+                "fr": "Vitesse 2",
+                "de": "Stufe 2",
+                "es": "Velocidad 2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "Speed 3",
+                "fr": "Vitesse 3",
+                "de": "Stufe 3",
+                "es": "Velocidad 3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "Speed 4",
+                "fr": "Vitesse 4",
+                "de": "Stufe 4",
+                "es": "Velocidad 4"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "speed",
+          "type": "number",
+          "label": {
+            "en": "Ventilation speed",
+            "fr": "Vitesse de ventilation",
+            "de": "Lüftungsstufe",
+            "es": "Velocidad de ventilación"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_power",
+      "label": {
+        "en": "Turn the unit on or off",
+        "fr": "Allumer ou éteindre l'unité",
+        "de": "Gerät ein- oder ausschalten",
+        "es": "Encender o apagar la unidad"
+      },
+      "description": {
+        "en": "Start or stop the Nilan unit.",
+        "fr": "Démarre ou arrête l'unité Nilan.",
+        "de": "Startet oder stoppt das Nilan-Gerät.",
+        "es": "Arranca o detiene la unidad Nilan."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "power",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Marche",
+                "de": "Ein",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "on",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Unit running",
+            "fr": "Unité en marche",
+            "de": "Gerät läuft",
+            "es": "Unidad en marcha"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "nilan_status",
+      "label": {
+        "en": "Nilan status",
+        "fr": "État de la Nilan",
+        "de": "Nilan-Status",
+        "es": "Estado de la Nilan"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Temperatures, ventilation speed, connection and speed shortcuts.",
+        "fr": "Températures, vitesse de ventilation, connexion et raccourcis de vitesse.",
+        "de": "Temperaturen, Lüftungsstufe, Verbindung und Stufen-Schnellwahl.",
+        "es": "Temperaturas, velocidad de ventilación, conexión y atajos de velocidad."
+      },
+      "icon": "wind",
       "action_timeout_seconds": 15
     }
   ]

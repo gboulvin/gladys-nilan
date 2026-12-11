@@ -1,21 +1,31 @@
 # Nilan
 
-Integración de Nilan para Gladys Assistant.
+Controle su ventilación y bomba de calor Nilan desde Gladys, en local por Modbus TCP.
 
 ## Instalación
 
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Nilan** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+En Gladys, abra **Integraciones** y la tienda de integraciones externas. Busque **Nilan**, haga clic en **Instalar** y espere a que arranque el contenedor.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Abra la pestaña **Configuración** y rellene:
 
-## Uso
+- **Dirección IP**: la de la pasarela Modbus de Nilan (o del puerto de red del regulador);
+- **Puerto Modbus** (502) e **ID de unidad** (1) salvo que su instalación difiera;
+- **Intervalo de actualización**: frecuencia de lectura de la unidad (mínimo 60 s).
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+**Probar la conexión** comprueba la dirección. El acceso es solo local: no hace falta ninguna cuenta en la nube.
+
+## Dispositivos
+
+Inicie una búsqueda: el dispositivo **Nilan** ofrece encendido/apagado, velocidad de ventilación (1 a 4), temperatura objetivo y las temperaturas exterior, de impulsión, de extracción y de la habitación. El mapa de registros sigue el regulador Nilan CTS602; otras generaciones pueden usar otras direcciones.
+
+## Escenas y paneles
+
+- **Disparadores**: _Velocidad de ventilación modificada_ (nueva y anterior) y _Unidad inaccesible_.
+- **Acciones**: _Ajustar la velocidad de ventilación_ (1 a 4) y _Encender o apagar la unidad_.
+- **Widget** _Estado de la Nilan_: temperaturas exterior e impulsión, velocidad, estado de la conexión y cuatro atajos de velocidad.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-nilan/issues).
+¿Una pregunta o un problema? Pregunte en el [foro de la comunidad de Gladys](https://community.gladysassistant.com) o abra una issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-nilan/issues).

@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Nilan integration, created from the Gladys JavaScript template.
+- Local Modbus TCP client (no extra dependency) and a Nilan device: on/off, ventilation speed, target temperature and four temperature sensors.
+- Scene triggers `speed_changed` and `unit_unreachable`, scene actions `set_ventilation_speed` and `set_power`, and the `nilan_status` dashboard widget.
+- "Test the connection" action, descriptions and texts in English, French, German and Spanish, documentation in the four languages, new cover image.
+
+### Removed
+
+- The template's demo devices, weather provider, example scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-nilan/commits/main
