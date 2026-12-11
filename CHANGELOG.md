@@ -17,6 +17,10 @@ the notes of the version's GitHub Release.
 - Scene triggers `speed_changed` and `unit_unreachable`, scene actions `set_ventilation_speed` and `set_power`, and the `nilan_status` dashboard widget.
 - "Test the connection" action, descriptions and texts in English, French, German and Spanish, documentation in the four languages, new cover image.
 
+### Fixed
+
+- The `host` configuration field now uses the `string` type, the one the store accepts (it was `text`).
+
 ### Removed
 
 - The template's demo devices, weather provider, example scene entries and widget.
